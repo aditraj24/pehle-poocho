@@ -51,16 +51,38 @@ export const KEYWORD_GROUPS = {
 };
 
 /**
+ * Human-readable reasons for each keyword group hit, in Hindi and English.
+ */
+export const GROUP_REASONS = {
+  AUTHORITY: {
+    hi: 'उन्होंने पुलिस या CBI का नाम लिया।',
+    en: 'They claimed to be from the police or CBI.',
+  },
+  THREAT: {
+    hi: 'उन्होंने गिरफ्तारी या account बंद होने का डर दिखाया।',
+    en: 'They threatened you with arrest or closing your account.',
+  },
+  PRESSURE: {
+    hi: 'उन्होंने जल्दी करने को कहा और किसी को बताने से रोका।',
+    en: 'They told you to hurry and warned you not to tell anyone.',
+  },
+  PAYMENT: {
+    hi: 'उन्होंने पैसा या OTP माँगा।',
+    en: 'They asked for money or an OTP.',
+  },
+};
+
+/**
  * Analyze a transcript and determine if it's a scam.
  * Note: Intentionally does NOT handle negation (e.g. "not arrested" still matches "arrest")
  * so the engine always errs on the side of caution.
  *
  * @param {string} transcript - Raw transcript text
- * @returns {{ verdict: 'fraud'|'unsure'|'none', groupsHit: string[], termsHit: Object, score: number }}
+ * @returns {{ verdict: 'fraud'|'unsure'|'none', groupsHit: string[], termsHit: Object, score: number, reasons: Array<{ group: string, hi: string, en: string }> }}
  */
 export function analyze(transcript) {
   if (!transcript || typeof transcript !== 'string') {
-    return { verdict: 'none', groupsHit: [], termsHit: {}, score: 0 };
+    return { verdict: 'none', groupsHit: [], termsHit: {}, score: 0, reasons: [] };
   }
 
   const rawTokens = tokenize(transcript);
@@ -137,11 +159,18 @@ export function analyze(transcript) {
     verdict = 'unsure';
   }
 
+  const reasons = verdict === 'none'
+    ? []
+    : groupsHit
+      .filter(group => GROUP_REASONS[group])
+      .map(group => ({ group, ...GROUP_REASONS[group] }));
+
   return {
     verdict,
     groupsHit,
     termsHit,
     score: totalHits,
+    reasons,
   };
 }
 

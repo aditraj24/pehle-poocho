@@ -3,7 +3,14 @@ import { t } from './i18n.js';
 import { analyze, applyAnswers, followUpQuestions, parseYesNo } from './rules.js';
 import { detectUnsupportedScript } from './normalize.js';
 import { createListener, speak, stopSpeaking, recognitionSupported, hasHindiVoice, initVoices } from './speech.js';
-import { loadLanguage, saveLanguage, loadBiggerText, saveBiggerText } from './familyAlert.js';
+import {
+  loadLanguage,
+  saveLanguage,
+  loadBiggerText,
+  saveBiggerText,
+  loadInstallHelpDismissed,
+  saveInstallHelpDismissed,
+} from './familyAlert.js';
 
 import BigButton from './components/BigButton.jsx';
 import Transcript from './components/Transcript.jsx';
@@ -17,6 +24,15 @@ import DemoPanel from './components/DemoPanel.jsx';
 import SettingsPanel from './components/SettingsPanel.jsx';
 import MicStatus from './components/MicStatus.jsx';
 import SpeechTest from './components/SpeechTest.jsx';
+import InstallHelpCard from './components/InstallHelpCard.jsx';
+import FactCardsPanel from './components/FactCardsPanel.jsx';
+import practiceScripts from './practiceScripts.js';
+import {
+  PracticeBanner,
+  PracticeHome,
+  PracticeStep,
+  PracticeScoreCard,
+} from './components/PracticePanel.jsx';
 
 // ==============================
 // STATE MACHINE
@@ -39,6 +55,10 @@ const STATES = {
   SAFE_DEFAULT: 'SAFE_DEFAULT',
   DEMO: 'DEMO',
   SETTINGS: 'SETTINGS',
+  PRACTICE_HOME: 'PRACTICE_HOME',
+  PRACTICE_STEP: 'PRACTICE_STEP',
+  PRACTICE_SCORECARD: 'PRACTICE_SCORECARD',
+  FACT_CARDS: 'FACT_CARDS',
 };
 
 const initialLang = loadLanguage();
@@ -59,6 +79,10 @@ function getInitialState() {
     errorKind: recognitionSupported ? null : 'unsupported',
     demoMode: false,
     micBlocked: !recognitionSupported,
+    practiceActive: false,
+    practiceScenarioId: null,
+    practiceLineIndex: 0,
+    practiceAccumulatedText: '',
   };
 }
 
@@ -112,6 +136,9 @@ function reducer(state, action) {
             ? STATES.VERDICT_UNSURE
             : STATES.VERDICT_NONE,
         analysisResult: action.result,
+        practiceAccumulatedText: state.practiceActive && action.combinedTranscript
+          ? action.combinedTranscript
+          : state.practiceAccumulatedText,
       };
 
     case 'GO_QUESTIONS':
@@ -193,6 +220,60 @@ function reducer(state, action) {
     case 'GO_SETTINGS':
       return { ...state, screen: STATES.SETTINGS };
 
+    case 'GO_FACT_CARDS':
+      return { ...state, screen: STATES.FACT_CARDS };
+
+    case 'GO_PRACTICE':
+      return {
+        ...state,
+        screen: STATES.PRACTICE_HOME,
+        practiceActive: true,
+        practiceScenarioId: null,
+        practiceLineIndex: 0,
+        practiceAccumulatedText: '',
+        transcript: '',
+        analysisResult: null,
+      };
+
+    case 'START_PRACTICE_SCENARIO':
+      return {
+        ...state,
+        screen: STATES.PRACTICE_STEP,
+        practiceActive: true,
+        practiceScenarioId: action.scenarioId,
+        practiceLineIndex: 0,
+        practiceAccumulatedText: '',
+        transcript: '',
+        analysisResult: null,
+      };
+
+    case 'PLAY_PRACTICE_LINE':
+      return {
+        ...state,
+        screen: STATES.ANALYZING,
+        transcript: action.transcript,
+        confidence: 1,
+        demoMode: true,
+      };
+
+    case 'PRACTICE_NEXT_LINE':
+      return {
+        ...state,
+        screen: STATES.PRACTICE_STEP,
+        practiceLineIndex: state.practiceLineIndex + 1,
+        transcript: '',
+        interimText: '',
+        analysisResult: null,
+      };
+
+    case 'PRACTICE_FINISH':
+      return {
+        ...state,
+        screen: STATES.PRACTICE_SCORECARD,
+        transcript: '',
+        interimText: '',
+      };
+
     case 'SET_LANG':
       saveLanguage(action.lang);
       return { ...state, lang: action.lang };
@@ -219,6 +300,12 @@ export default function App() {
     () => typeof window !== 'undefined' && window.location.hash === '#/speechtest'
   );
   const [voicesReady, setVoicesReady] = useState(false);
+  const [isOffline, setIsOffline] = useState(
+    () => typeof navigator !== 'undefined' && navigator.onLine === false
+  );
+  const [installHelpDismissed, setInstallHelpDismissed] = useState(
+    () => loadInstallHelpDismissed()
+  );
 
   const listenerRef = useRef(null);
   const yesNoListenerRef = useRef(null);
@@ -239,7 +326,13 @@ export default function App() {
     errorKind,
     demoMode,
     micBlocked,
+    practiceActive,
+    practiceScenarioId,
+    practiceLineIndex,
+    practiceAccumulatedText,
   } = state;
+
+  const currentPracticeScenario = practiceScripts.find(s => s.id === practiceScenarioId) || null;
 
   // Listen for hash route changes (#/speechtest)
   useEffect(() => {
@@ -254,6 +347,19 @@ export default function App() {
   useEffect(() => {
     const unsub = initVoices(() => setVoicesReady(true));
     return unsub;
+  }, []);
+
+  // Track online/offline status
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const handleOnline = () => setIsOffline(false);
+    const handleOffline = () => setIsOffline(true);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
   }, []);
 
   // 90-second inactivity reset back to HOME
@@ -285,15 +391,23 @@ export default function App() {
   // Auto-analyze after getting transcript
   useEffect(() => {
     if (screen === STATES.ANALYZING && transcript) {
-      const result = analyze(transcript);
+      const combinedTranscript = practiceActive && practiceAccumulatedText
+        ? `${practiceAccumulatedText} ${transcript}`
+        : transcript;
+      const result = analyze(combinedTranscript);
       const timer = setTimeout(() => {
-        dispatch({ type: 'SET_VERDICT', verdict: result.verdict, result });
+        dispatch({
+          type: 'SET_VERDICT',
+          verdict: result.verdict,
+          result,
+          combinedTranscript,
+        });
       }, 400);
       return () => clearTimeout(timer);
     }
   }, [screen, transcript]);
 
-  // Speak verdict when it changes
+  // Speak verdict or practice scorecard when screen changes
   useEffect(() => {
     if (screen === STATES.VERDICT_FRAUD) {
       speakAndShow(t('verdictFraud', lang));
@@ -303,8 +417,34 @@ export default function App() {
       speakAndShow(t('verdictNone', lang));
     } else if (screen === STATES.SAFE_DEFAULT) {
       speakAndShow(t('safeDefault', lang));
+    } else if (screen === STATES.PRACTICE_SCORECARD) {
+      speakAndShow(t('practiceScoreSummary', lang));
     }
   }, [screen]);
+
+  // Speak caller line with distinct caller rate/pitch on PRACTICE_STEP, then prompt
+  useEffect(() => {
+    let cancelled = false;
+    if (screen === STATES.PRACTICE_STEP && currentPracticeScenario) {
+      const line = currentPracticeScenario.lines[practiceLineIndex];
+      if (line) {
+        const lineText = line[lang] || line.hi;
+        const promptText = practiceLineIndex === 0
+          ? t('practicePromptFirst', lang)
+          : t('practicePromptNext', lang);
+        const speechLang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+        dispatch({ type: 'SET_LAST_SPOKEN', message: `${lineText} ${promptText}` });
+        speak(lineText, speechLang, { rate: 1.05, pitch: 0.85 }).then(() => {
+          if (!cancelled) {
+            speak(promptText, speechLang);
+          }
+        });
+      }
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [screen, practiceScenarioId, practiceLineIndex]);
 
   // Speak question and optionally listen for voice yes/no on CONFIRM and QUESTIONS
   useEffect(() => {
@@ -510,6 +650,13 @@ export default function App() {
     }
   }
 
+  function handleExplainReasons() {
+    const reasons = analysisResult?.reasons || [];
+    if (reasons.length === 0) return;
+    const text = reasons.map(r => r[lang] || r.hi).join(' ');
+    speakAndShow(text);
+  }
+
   function handleVerdictAction(action) {
     stopSpeaking();
     switch (action) {
@@ -597,7 +744,15 @@ export default function App() {
         </div>
       )}
 
+      {isOffline && (
+        <div className="offline-line" role="status">
+          📵 {t('offlineNotice', lang)}
+        </div>
+      )}
+
       <main className="app-main" role="main">
+        {practiceActive && <PracticeBanner lang={lang} />}
+
         {/* HOME SCREEN */}
         {screen === STATES.HOME && (
           <div className="screen screen-home">
@@ -621,12 +776,34 @@ export default function App() {
                 icon="▶️"
               />
               <BigButton
+                onClick={() => dispatch({ type: 'GO_PRACTICE' })}
+                label={t('practiceButton', lang)}
+                color="orange"
+                icon="🎓"
+              />
+              <BigButton
+                onClick={() => dispatch({ type: 'GO_FACT_CARDS' })}
+                label={t('factCardsButton', lang)}
+                color="white"
+                icon="🃏"
+              />
+              <BigButton
                 onClick={() => dispatch({ type: 'GO_SETTINGS' })}
                 label={t('settingsButton', lang)}
                 color="gray"
                 icon="⚙️"
               />
             </div>
+
+            {!installHelpDismissed && (
+              <InstallHelpCard
+                lang={lang}
+                onDismiss={() => {
+                  saveInstallHelpDismissed();
+                  setInstallHelpDismissed(true);
+                }}
+              />
+            )}
           </div>
         )}
 
@@ -688,11 +865,13 @@ export default function App() {
           <div className="screen screen-verdict">
             <VerdictCard
               verdict={analysisResult?.verdict || 'none'}
+              reasons={analysisResult?.reasons || []}
               lang={lang}
               onFamily={() => handleVerdictAction('family')}
               onReport={() => handleVerdictAction('report')}
               onRestart={() => handleVerdictAction('restart')}
               onRepeat={handleRepeat}
+              onExplain={handleExplainReasons}
             />
             {screen === STATES.VERDICT_UNSURE && answers.length === 0 && (
               <div className="verdict-unsure-next">
@@ -701,6 +880,30 @@ export default function App() {
                   label={t('askMoreQuestions', lang)}
                   color="orange"
                   icon="❓"
+                />
+              </div>
+            )}
+            {practiceActive && currentPracticeScenario && (
+              <div className="practice-verdict-nav">
+                {practiceLineIndex + 1 < currentPracticeScenario.lines.length && (
+                  <BigButton
+                    onClick={() => {
+                      stopSpeaking();
+                      dispatch({ type: 'PRACTICE_NEXT_LINE' });
+                    }}
+                    label={t('practiceNextLine', lang)}
+                    color="green"
+                    icon="➡️"
+                  />
+                )}
+                <BigButton
+                  onClick={() => {
+                    stopSpeaking();
+                    dispatch({ type: 'PRACTICE_FINISH' });
+                  }}
+                  label={t('practiceFinish', lang)}
+                  color="blue"
+                  icon="🏁"
                 />
               </div>
             )}
@@ -759,12 +962,34 @@ export default function App() {
                 icon="▶️"
               />
               <BigButton
+                onClick={() => dispatch({ type: 'GO_PRACTICE' })}
+                label={t('practiceButton', lang)}
+                color="orange"
+                icon="🎓"
+              />
+              <BigButton
+                onClick={() => dispatch({ type: 'GO_FACT_CARDS' })}
+                label={t('factCardsButton', lang)}
+                color="white"
+                icon="🃏"
+              />
+              <BigButton
                 onClick={() => dispatch({ type: 'GO_SETTINGS' })}
                 label={t('settingsButton', lang)}
                 color="gray"
                 icon="⚙️"
               />
             </div>
+
+            {!installHelpDismissed && (
+              <InstallHelpCard
+                lang={lang}
+                onDismiss={() => {
+                  saveInstallHelpDismissed();
+                  setInstallHelpDismissed(true);
+                }}
+              />
+            )}
           </div>
         )}
 
@@ -886,6 +1111,78 @@ export default function App() {
               onLangChange={handleLangChange}
               onBiggerTextChange={handleBiggerTextChange}
               onBack={() => dispatch({ type: 'GO_HOME' })}
+            />
+          </div>
+        )}
+
+        {/* PRACTICE MODE SCREENS */}
+        {screen === STATES.PRACTICE_HOME && (
+          <div className="screen screen-practice">
+            <PracticeHome
+              lang={lang}
+              onSelectScenario={(scenario) => {
+                stopSpeaking();
+                dispatch({ type: 'START_PRACTICE_SCENARIO', scenarioId: scenario.id });
+              }}
+              onExit={() => {
+                stopSpeaking();
+                dispatch({ type: 'GO_HOME' });
+              }}
+            />
+          </div>
+        )}
+
+        {screen === STATES.PRACTICE_STEP && currentPracticeScenario && (
+          <div className="screen screen-practice">
+            <PracticeStep
+              scenario={currentPracticeScenario}
+              lineIndex={practiceLineIndex}
+              lang={lang}
+              onSpeak={handleStartListening}
+              onSimulateSpeak={(lineText) => {
+                stopSpeaking();
+                dispatch({ type: 'PLAY_PRACTICE_LINE', transcript: lineText });
+              }}
+              onReplayCaller={() => {
+                const line = currentPracticeScenario.lines[practiceLineIndex];
+                if (line) {
+                  speak(line[lang] || line.hi, lang === 'hi' ? 'hi-IN' : 'en-IN', { rate: 1.05, pitch: 0.85 });
+                }
+              }}
+              onExit={() => {
+                stopSpeaking();
+                dispatch({ type: 'GO_HOME' });
+              }}
+            />
+          </div>
+        )}
+
+        {screen === STATES.PRACTICE_SCORECARD && (
+          <div className="screen screen-practice">
+            <PracticeScoreCard
+              lang={lang}
+              onPracticeAgain={() => {
+                stopSpeaking();
+                dispatch({ type: 'GO_PRACTICE' });
+              }}
+              onHome={() => {
+                stopSpeaking();
+                dispatch({ type: 'GO_HOME' });
+              }}
+            />
+          </div>
+        )}
+
+        {/* SACH YA JHOOTH CARDS SCREEN */}
+        {screen === STATES.FACT_CARDS && (
+          <div className="screen screen-fact-cards">
+            <FactCardsPanel
+              lang={lang}
+              onSpeak={(text) => speakAndShow(text)}
+              onBack={() => {
+                stopSpeaking();
+                dispatch({ type: 'GO_HOME' });
+              }}
             />
           </div>
         )}

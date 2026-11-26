@@ -10,6 +10,7 @@ import {
   getVerdictMessage,
   parseYesNo,
   KEYWORD_GROUPS,
+  GROUP_REASONS,
 } from '../src/rules.js';
 
 describe('analyze - Fraud verdicts', () => {
@@ -276,5 +277,56 @@ describe('getVerdictMessage & KEYWORD_GROUPS', () => {
     for (const group of Object.values(KEYWORD_GROUPS)) {
       expect(group.terms.length).toBeGreaterThanOrEqual(12);
     }
+  });
+});
+
+describe('analyze - reasons (Phase 8)', () => {
+  it('produces the right Hindi and English reason for AUTHORITY', () => {
+    const result = analyze('Main CBI se bol raha hoon.');
+    expect(result.reasons).toEqual([
+      { group: 'AUTHORITY', ...GROUP_REASONS.AUTHORITY },
+    ]);
+  });
+
+  it('produces the right Hindi and English reason for THREAT', () => {
+    const result = analyze('Aapka account freeze ho jayega.');
+    expect(result.reasons).toEqual([
+      { group: 'THREAT', ...GROUP_REASONS.THREAT },
+    ]);
+  });
+
+  it('produces the right Hindi and English reason for PRESSURE', () => {
+    const result = analyze('Jaldi karo kisi ko mat batana.');
+    expect(result.reasons).toEqual([
+      { group: 'PRESSURE', ...GROUP_REASONS.PRESSURE },
+    ]);
+  });
+
+  it('produces the right Hindi and English reason for PAYMENT', () => {
+    const result = analyze('UPI se transfer karo.');
+    expect(result.reasons).toEqual([
+      { group: 'PAYMENT', ...GROUP_REASONS.PAYMENT },
+    ]);
+  });
+
+  it('produces multiple reasons when multiple groups are hit', () => {
+    const result = analyze('Main police se bol raha hoon. Giraftar ho jaoge. Abhi OTP batao.');
+    expect(result.verdict).toBe('fraud');
+    expect(result.reasons.map(r => r.group)).toEqual([
+      'AUTHORITY', 'THREAT', 'PRESSURE', 'PAYMENT',
+    ]);
+  });
+
+  it('produces a THREAT reason for digital arrest override', () => {
+    const result = analyze('Aap digital arrest mein hain.');
+    expect(result.verdict).toBe('fraud');
+    expect(result.reasons).toEqual([
+      { group: 'THREAT', ...GROUP_REASONS.THREAT },
+    ]);
+  });
+
+  it('produces no reasons for none verdict', () => {
+    expect(analyze('Beta ghar kab aa rahe ho?').reasons).toEqual([]);
+    expect(analyze('').reasons).toEqual([]);
   });
 });

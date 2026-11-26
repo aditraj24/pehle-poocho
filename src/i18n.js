@@ -35,6 +35,14 @@ const strings = {
     hi: 'Demo देखें',
     en: 'Try Demo',
   },
+  practiceButton: {
+    hi: 'अभ्यास (Abhyas)',
+    en: 'Practice (Abhyas)',
+  },
+  factCardsButton: {
+    hi: 'सच या झूठ?',
+    en: 'True or False?',
+  },
   settingsButton: {
     hi: 'सेटिंग्स',
     en: 'Settings',
@@ -109,6 +117,18 @@ const strings = {
   askMoreQuestions: {
     hi: 'और सवाल पूछें',
     en: 'Ask More Questions',
+  },
+  whyButton: {
+    hi: 'क्यों?',
+    en: 'Why?',
+  },
+  reasonsHeading: {
+    hi: 'ऐसा क्यों लगा:',
+    en: 'Why I think so:',
+  },
+  ruleOfThumb: {
+    hi: 'असली पुलिस या बैंक फ़ोन पर पैसा नहीं माँगते।',
+    en: 'Real police or banks never ask for money on the phone.',
   },
 
   // Follow-up questions
@@ -361,6 +381,132 @@ const strings = {
   goHomeButton: {
     hi: 'मुख्य स्क्रीन',
     en: 'Home Screen',
+  },
+
+  // Practice mode (Abhyas)
+  practiceBanner: {
+    hi: '🎓 अभ्यास (Abhyas) — यह सिर्फ़ अभ्यास है, असली कॉल नहीं',
+    en: '🎓 Abhyas (Practice) — Practice mode only, not a real call',
+  },
+  practiceTitle: {
+    hi: 'अभ्यास (Abhyas) — नकली कॉल से सीखें',
+    en: 'Abhyas (Practice) — Learn with Fake Calls',
+  },
+  practiceIntro: {
+    hi: 'परिवार के साथ एक बार अभ्यास करें। ऐप नकली caller की आवाज़ में बोलेगा, फिर आप बोलकर जाँच करें।',
+    en: 'Practice once with a family member. The app will play a fake caller voice, then you speak to check it.',
+  },
+  practiceStartButton: {
+    hi: 'अभ्यास शुरू करें',
+    en: 'Start Practice',
+  },
+  practiceCallerLabel: {
+    hi: '📞 नकली Caller बोल रहा है:',
+    en: '📞 Fake Caller says:',
+  },
+  practiceLineProgress: {
+    hi: 'लाइन',
+    en: 'Line',
+  },
+  practicePromptFirst: {
+    hi: 'यहाँ फ़ोन hold पर रखिए और बोलो दबाइए',
+    en: 'Put the phone on hold here and tap Speak',
+  },
+  practicePromptNext: {
+    hi: 'अब caller ने जो कहा, बोलो दबाकर बताइए',
+    en: 'Now tap Speak and repeat what the caller said',
+  },
+  practiceHearAgain: {
+    hi: 'Caller की आवाज़ फिर सुनें',
+    en: 'Hear Caller Again',
+  },
+  practiceCheckWithoutMic: {
+    hi: 'बिना mic के यह लाइन जाँचें',
+    en: 'Check This Line Without Mic',
+  },
+  practiceNextLine: {
+    hi: 'अगली Caller लाइन सुनें',
+    en: 'Hear Next Caller Line',
+  },
+  practiceFinish: {
+    hi: 'अभ्यास पूरा करें',
+    en: 'Finish Practice',
+  },
+  practiceScoreTitle: {
+    hi: 'शाबाश! अभ्यास पूरा हुआ',
+    en: 'Well Done! Practice Complete',
+  },
+  practiceScoreSummary: {
+    hi: 'आपने सही किया: hold पर रखा, पहले पूछो से पूछा, पैसा नहीं भेजा',
+    en: 'You did it right: put on hold, asked Pehle Poochho, did not send money',
+  },
+  practiceHabit1: {
+    hi: '✅ फ़ोन को hold पर रखा',
+    en: '✅ Put the caller on hold',
+  },
+  practiceHabit2: {
+    hi: '✅ पहले पूछो से जाँच की',
+    en: '✅ Checked with Pehle Poochho',
+  },
+  practiceHabit3: {
+    hi: '✅ कोई पैसा या OTP नहीं भेजा',
+    en: '✅ Sent no money or OTP',
+  },
+  practiceAgainButton: {
+    hi: 'दोबारा अभ्यास करें',
+    en: 'Practice Again',
+  },
+  practiceExitButton: {
+    hi: 'अभ्यास बंद करें',
+    en: 'Exit Practice',
+  },
+
+  // Offline & PWA install help
+  offlineNotice: {
+    hi: 'आवाज़ पहचान के लिए internet चाहिए।',
+    en: 'Internet is needed for voice recognition.',
+  },
+  installHelpTitle: {
+    hi: '📱 फ़ोन की Home Screen पर जोड़ें (Android Chrome)',
+    en: '📱 Add to Home Screen (Android Chrome)',
+  },
+  installHelpStep1: {
+    hi: '1. Chrome में ऊपर दाईं ओर ⋮ (तीन बिंदु) दबाएँ',
+    en: '1. Tap ⋮ (three dots) at the top-right in Chrome',
+  },
+  installHelpStep2: {
+    hi: '2. "Add to Home screen" या "Install app" चुनें',
+    en: '2. Choose "Add to Home screen" or "Install app"',
+  },
+  installHelpStep3: {
+    hi: '3. "Add" या "Install" दबाएँ — icon बन जाएगा',
+    en: '3. Tap "Add" or "Install" to save on your phone',
+  },
+  installHelpDismiss: {
+    hi: 'समझ गया, बंद करें',
+    en: 'Got it, dismiss',
+  },
+
+  // Sach ya Jhooth cards
+  factCardsTitle: {
+    hi: 'सच या झूठ? (Sach ya Jhooth)',
+    en: 'True or False? (Sach ya Jhooth)',
+  },
+  factCardLabel: {
+    hi: 'कार्ड',
+    en: 'Card',
+  },
+  factSpeakButton: {
+    hi: 'इस कार्ड को सुनें',
+    en: 'Speak This Card',
+  },
+  factPrevButton: {
+    hi: 'पिछला',
+    en: 'Previous',
+  },
+  factNextButton: {
+    hi: 'अगला',
+    en: 'Next',
   },
 };
 

@@ -158,3 +158,26 @@ export function saveBiggerText(enabled) {
     // silently fail
   }
 }
+
+/**
+ * Load whether the one-time "Add to home screen" help card has been dismissed.
+ * @returns {boolean}
+ */
+export function loadInstallHelpDismissed() {
+  try {
+    return localStorage.getItem('pehle-poochho-install-dismissed') === 'true';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Persist dismissal of the "Add to home screen" help card.
+ */
+export function saveInstallHelpDismissed() {
+  try {
+    localStorage.setItem('pehle-poochho-install-dismissed', 'true');
+  } catch {
+    // silently fail
+  }
+}

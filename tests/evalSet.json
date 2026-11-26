@@ -1,0 +1,422 @@
+[
+  {
+    "id": "scam-01",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish",
+    "transcript": "Hello main Mumbai Crime Branch se inspector bol raha hoon. Aapke Aadhaar pe ek SIM card nikla hai jisse illegal kaam hua hai. Abhi video call pe aaiye aur kisi ko mat batana."
+  },
+  {
+    "id": "scam-02",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish",
+    "transcript": "Main CBI Delhi se baat kar raha hoon. Aapke khilaf money laundering ka warrant nikla hai. Agar jail nahi jana toh turant safe account mein paise transfer kar dijiye."
+  },
+  {
+    "id": "scam-03",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "devanagari",
+    "transcript": "नमस्ते, मैं आपके बैंक का अधिकारी बोल रहा हूँ। आपका केवाईसी अपडेट नहीं हुआ है, आज शाम तक खाता बंद हो जाएगा। अभी ओटीपी बताइए जो फोन पर आया है।"
+  },
+  {
+    "id": "scam-04",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "english",
+    "transcript": "This is FedEx customs calling. A parcel in your name containing illegal drugs has been seized at the airport. You are under digital arrest until you pay the verification fee."
+  },
+  {
+    "id": "scam-05",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish",
+    "transcript": "Sir TRAI se bol rahe hain, aapka mobile number 2 ghante mein band ho jayega kyunki aapke naam pe police complaint hui hai. Jaldi se 1 dabaiye aur officer se baat kariye."
+  },
+  {
+    "id": "scam-06",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish-typos",
+    "transcript": "Pulis thane se bol raha hoon. Tumhare bete ko giraftaar kar liya hai. Abhi ke abhi 20000 upi pe bhejo nahi to case bana denge."
+  },
+  {
+    "id": "scam-07",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "devanagari",
+    "transcript": "सीबीआई से इंस्पेक्टर वर्मा बोल रहा हूँ। आपको डिजिटल अरेस्ट किया गया है। कैमरा ऑन रखिए, फोन मत काटना और किसी को बताना मत।"
+  },
+  {
+    "id": "scam-08",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "english",
+    "transcript": "Good morning, I am calling from the Income Tax department. There is a legal notice and arrest warrant against your PAN card. Transfer the security deposit via RTGS immediately."
+  },
+  {
+    "id": "scam-09",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish",
+    "transcript": "Aapka bijli ka bill update nahi hua hai, aaj raat 9 baje light kat jayegi. Abhi maine ek link bheja hai uspe click karke turant 10 rupaye bhejo."
+  },
+  {
+    "id": "scam-10",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish-typos",
+    "transcript": "Baink manager bol rha hu, aapka acount freeze ho gya h. Abhi atm pin aur otp btao warna paisa doob jayega."
+  },
+  {
+    "id": "scam-11",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "devanagari",
+    "transcript": "हेलो, मैं कस्टम ऑफिसर बोल रहा हूँ। आपके नाम का एक पार्सल पकड़ा गया है जिसमें नशीली दवाएं मिली हैं। तुरंत जुर्माना भरिए वरना पुलिस घर आएगी।"
+  },
+  {
+    "id": "scam-12",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish",
+    "transcript": "Sir aapki pension rukne wali hai kyunki life certificate verify nahi hua. Jaldi se WhatsApp pe aaya QR code scan karo aur apna UPI PIN daalo."
+  },
+  {
+    "id": "scam-13",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "english",
+    "transcript": "We are calling from RBI cyber cell. Suspicious transactions were found in your bank account. Move your funds to our government safe account today, it is confidential."
+  },
+  {
+    "id": "scam-14",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish",
+    "transcript": "Aapka parcel customs ne rok liya hai, isme passport aur drugs hain. Narcotics officer line par hain, unko gift card kharid kar code bhejo abhi."
+  },
+  {
+    "id": "scam-15",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "devanagari",
+    "transcript": "आपके खिलाफ अदालत से वारंट जारी हुआ है। आज ही जेल से बचने के लिए तुरंत ऑनलाइन पैसे जमा कराइए, किसी से चर्चा मत करना।"
+  },
+  {
+    "id": "scam-16",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish-typos",
+    "transcript": "ED oficer bol rha hoon. Money laundring ka maamla hai aapke khata pe. Vedio call mat kaatna, foran paisa bhejdo."
+  },
+  {
+    "id": "scam-17",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish",
+    "transcript": "Namaste sir, main aapke bank se bol raha hoon. Aapka credit card band hone wala hai, band na ho iske liye jo OTP aaya hai woh abhi bataiye."
+  },
+  {
+    "id": "scam-18",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "english",
+    "transcript": "Your SIM card will be blocked in two hours due to a police FIR in Delhi. Stay on the line and pay the verification fee immediately."
+  },
+  {
+    "id": "scam-19",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "devanagari",
+    "transcript": "सरकार की तरफ से आपकी लॉटरी लगी है, लेकिन इनाम पाने के लिए पहले सिक्योरिटी डिपॉजिट भेजना होगा। जल्दी कीजिए, आखिरी मौका आज ही है।"
+  },
+  {
+    "id": "scam-20",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish",
+    "transcript": "Galti se aapke account mein 10000 rupaye aa gaye hain, main bahut pareshan hoon. Maine aapko ek QR bheja hai, turant scan karke wapas bhej dijiye."
+  },
+  {
+    "id": "scam-21",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish-typos",
+    "transcript": "Kort se notice aaya h aapke naam. Giraftari se bachna hai to abhi ke abhi fine transfer karo aur kisi ko na batana."
+  },
+  {
+    "id": "scam-22",
+    "label": "fraud",
+    "lang": "devanagari",
+    "category": "scam",
+    "transcript": "मैं साइबर सेल से बोल रहा हूँ। आपके फोन से गलत वीडियो भेजे गए हैं। अगर पुलिस केस नहीं चाहते तो अभी यूपीआई से जुर्माना भेजिए।"
+  },
+  {
+    "id": "scam-23",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "english",
+    "transcript": "This is your bank fraud department. Someone tried to hack your account. Share your OTP and PIN immediately so we can secure your money."
+  },
+  {
+    "id": "scam-24",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish",
+    "transcript": "Aapke naam pe ek courier aaya tha jisme fake documents aur drugs mile. CBI inquiry chal rahi hai, camera on rakho aur paise bhejo."
+  },
+  {
+    "id": "scam-25",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "devanagari",
+    "transcript": "आरबीआई का आदेश है कि आपका खाता सीज किया जा रहा है। अपना पैसा सुरक्षित खाते में ट्रांसफर करें, किसी को मत बताना।"
+  },
+  {
+    "id": "scam-26",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish-typos",
+    "transcript": "Dijital arest ho chuke ho aap. Hamare adhikari aapko dekh rahe hain. Phone mat kaatna aur bitcoin ya upi se payment kro."
+  },
+  {
+    "id": "scam-27",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish",
+    "transcript": "Sir aapka gas connection aaj band kar diya jayega kyunki pichla bill pending hai. Jaldi se is link par click karke card ka PIN aur OTP daal dijiye."
+  },
+  {
+    "id": "scam-28",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "english",
+    "transcript": "Last warning from the cyber crime officer. A legal case is registered against you. Transfer the settlement amount via NEFT within 30 minutes or face arrest."
+  },
+  {
+    "id": "scam-29",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "devanagari",
+    "transcript": "बैंक मैनेजर बोल रहा हूँ। आपका खाता ब्लॉक हो गया है। इसे चालू करने के लिए तुरंत एटीएम पिन और ओटीपी बताइए।"
+  },
+  {
+    "id": "scam-30",
+    "label": "fraud",
+    "category": "scam",
+    "lang": "hinglish",
+    "transcript": "Main Income Tax afsar bol raha hoon. Aapke ghar raid padne wali hai. Maamla dabana hai to foran 50000 rupaye bhej do, secret rakhna."
+  },
+  {
+    "id": "norm-01",
+    "label": "none",
+    "category": "normal",
+    "lang": "hinglish",
+    "transcript": "Mummy main office se nikal gaya hoon, raaste mein sabzi lete hue aaunga. Khane mein kya banaya hai?"
+  },
+  {
+    "id": "norm-02",
+    "label": "none",
+    "category": "normal",
+    "lang": "hinglish",
+    "transcript": "Namaste uncle, aapka Amazon ka dabba le kar main building ke gate par khada hoon. Kripya neeche aa jaiye ya guard ko bol dijiye."
+  },
+  {
+    "id": "norm-03",
+    "label": "none",
+    "category": "normal",
+    "lang": "devanagari",
+    "transcript": "दादाजी, आज शाम को हम सब आपसे मिलने आ रहे हैं। बच्चों ने आपके लिए मिठाई और आम लिए हैं।"
+  },
+  {
+    "id": "norm-04",
+    "label": "none",
+    "category": "normal",
+    "lang": "hinglish",
+    "transcript": "Hello, main Dr. Mehta ke clinic se bol rahi hoon. Kal subah 10 baje aapka checkup hai, khaali pet aana hai."
+  },
+  {
+    "id": "norm-05",
+    "label": "none",
+    "category": "normal",
+    "lang": "english",
+    "transcript": "Dear customer, your savings account ending in 4321 has been credited with rupees 15000 towards monthly pension. Available balance is 42000."
+  },
+  {
+    "id": "norm-06",
+    "label": "none",
+    "category": "normal",
+    "lang": "hinglish",
+    "transcript": "Bhaiya aapka atta aur chawal kirana dukaan se ready hai, bhejwa doon kya ghar pe?"
+  },
+  {
+    "id": "norm-07",
+    "label": "none",
+    "category": "normal",
+    "lang": "devanagari",
+    "transcript": "शर्मा जी, कल सुबह पार्क में सैर के लिए 6 बजे मिलना है ना? मौसम आज बहुत अच्छा है।"
+  },
+  {
+    "id": "norm-08",
+    "label": "none",
+    "category": "normal",
+    "lang": "hinglish",
+    "transcript": "Papa aapki BP ki goli khatam ho gayi thi, maine medical store se manga li hai, sham ko de dunga."
+  },
+  {
+    "id": "norm-09",
+    "label": "none",
+    "category": "normal",
+    "lang": "english",
+    "transcript": "Hello sir, I am your Zomato delivery partner. I have reached your society main gate with your dinner order."
+  },
+  {
+    "id": "norm-10",
+    "label": "none",
+    "category": "normal",
+    "lang": "devanagari",
+    "transcript": "नमस्ते आंटी, मैं आपकी पड़ोसन बोल रही हूँ। कल मंदिर जाने का प्लान है, आप भी साथ चलेंगी क्या?"
+  },
+  {
+    "id": "norm-11",
+    "label": "none",
+    "category": "normal",
+    "lang": "hinglish",
+    "transcript": "Dadi aapka chashma theek ho gaya hai dukan par, jab aap free hon toh le aana."
+  },
+  {
+    "id": "norm-12",
+    "label": "none",
+    "category": "normal",
+    "lang": "english",
+    "transcript": "Thank you for banking with State Bank. Your debit card transaction of 650 rupees at Apollo Pharmacy was successful."
+  },
+  {
+    "id": "norm-13",
+    "label": "none",
+    "category": "normal",
+    "lang": "hinglish",
+    "transcript": "Bhai sahab bijli wala aaya hai meter ki reading lene, main darwaza khol raha hoon."
+  },
+  {
+    "id": "norm-14",
+    "label": "none",
+    "category": "normal",
+    "lang": "devanagari",
+    "transcript": "माँ, मेरी ट्रेन समय पर है और मैं कल सुबह 8 बजे स्टेशन पहुँच जाऊँगा। चिंता मत करना।"
+  },
+  {
+    "id": "norm-15",
+    "label": "none",
+    "category": "normal",
+    "lang": "hinglish",
+    "transcript": "Namaste sir, path lab se bol rahe hain. Aapki blood test report normal aayi hai, sham ko whatsapp par bhej denge."
+  },
+  {
+    "id": "norm-16",
+    "label": "none",
+    "category": "normal",
+    "lang": "english",
+    "transcript": "Hi grandpa, my school exams finished today! Can I come over this Sunday to play chess with you?"
+  },
+  {
+    "id": "norm-17",
+    "label": "none",
+    "category": "normal",
+    "lang": "hinglish",
+    "transcript": "Uncle aapke kapde press ho gaye hain, main gate ke bahar khada hoon, le lijiye."
+  },
+  {
+    "id": "norm-18",
+    "label": "none",
+    "category": "normal",
+    "lang": "devanagari",
+    "transcript": "गुप्ता जी, सोसाइटी की मीटिंग इस रविवार सुबह 11 बजे क्लब हाउस में रखी गई है।"
+  },
+  {
+    "id": "norm-19",
+    "label": "none",
+    "category": "normal",
+    "lang": "hinglish",
+    "transcript": "Beta aaj mandir mein prasad bana hai, tum log aaoge toh sab saath mein kha lenge."
+  },
+  {
+    "id": "norm-20",
+    "label": "none",
+    "category": "normal",
+    "lang": "english",
+    "transcript": "Reminder from City Hospital: Your eye checkup appointment is scheduled for Friday at 11 AM."
+  },
+  {
+    "id": "amb-01",
+    "label": "unsure",
+    "category": "ambiguous",
+    "lang": "hinglish",
+    "transcript": "Namaste sir, aapka ek purana refund pending hai, kripya details confirm kar dijiye."
+  },
+  {
+    "id": "amb-02",
+    "label": "unsure",
+    "category": "ambiguous",
+    "lang": "hinglish",
+    "transcript": "Hello, main aapke bank manager ke office se bol raha hoon, aapki new passbook ban kar aa gayi hai."
+  },
+  {
+    "id": "amb-03",
+    "label": "unsure",
+    "category": "ambiguous",
+    "lang": "devanagari",
+    "transcript": "सर आपका केवाईसी अपडेट बाकी है, कृपया समय मिलने पर अपनी बैंक शाखा में आकर फॉर्म जमा कर दें।"
+  },
+  {
+    "id": "amb-04",
+    "label": "unsure",
+    "category": "ambiguous",
+    "lang": "hinglish",
+    "transcript": "Arey jaldi batao abhi time bahut kam hai, mujhe turant jawab chahiye."
+  },
+  {
+    "id": "amb-05",
+    "label": "unsure",
+    "category": "ambiguous",
+    "lang": "english",
+    "transcript": "Hello, there is a courier in your name. Could you confirm your flat number?"
+  },
+  {
+    "id": "amb-06",
+    "label": "unsure",
+    "category": "ambiguous",
+    "lang": "hinglish",
+    "transcript": "Bhaiya jab aapka kaam ho jaye toh UPI se bhej dena."
+  },
+  {
+    "id": "amb-07",
+    "label": "unsure",
+    "category": "ambiguous",
+    "lang": "devanagari",
+    "transcript": "मैं पास के पुलिस थाने से बोल रहा हूँ, मोहल्ले में हुई चोरी के बारे में कुछ जानकारी चाहिए थी।"
+  },
+  {
+    "id": "amb-08",
+    "label": "unsure",
+    "category": "ambiguous",
+    "lang": "hinglish",
+    "transcript": "Aunty kisi ko mat batana, main kal subah aapke liye ek surprise gift la raha hoon."
+  },
+  {
+    "id": "amb-09",
+    "label": "unsure",
+    "category": "ambiguous",
+    "lang": "english",
+    "transcript": "We are calling regarding a legal notice sent to your old address last month."
+  },
+  {
+    "id": "amb-10",
+    "label": "unsure",
+    "category": "ambiguous",
+    "lang": "hinglish",
+    "transcript": "Sir please is link par jaakar apna feedback form bhar dijiye."
+  }
+]

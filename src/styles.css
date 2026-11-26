@@ -500,7 +500,48 @@ body {
 .verdict-message {
   font-size: var(--body-size);
   line-height: 1.6;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
+}
+
+.verdict-rule-of-thumb {
+  font-size: var(--body-size);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.85);
+  border-left: 5px solid var(--color-red);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.verdict-reasons-box {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.verdict-reasons-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-light);
+  margin-bottom: 8px;
+}
+
+.verdict-reasons {
+  list-style: disc;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.verdict-reason-item {
+  font-size: var(--body-size);
+  line-height: 1.5;
+  color: var(--color-text);
 }
 
 .verdict-actions {
@@ -846,6 +887,222 @@ body {
   background: var(--color-green-bg);
   padding: 12px;
   border-radius: 8px;
+}
+
+/* ---- PRACTICE MODE (ABHYAS) ---- */
+.practice-banner {
+  background: #6b21a8;
+  color: var(--color-white);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  border: 3px solid #4c1d95;
+}
+
+.practice-home,
+.practice-step,
+.practice-scorecard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  text-align: center;
+}
+
+.practice-intro {
+  font-size: 20px;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+
+.practice-caller-card {
+  background: #fff0f0;
+  border: 3px solid var(--color-red);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: left;
+}
+
+.practice-caller-label {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-red);
+  margin-bottom: 8px;
+}
+
+.practice-caller-text {
+  font-size: var(--body-size);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.practice-step-actions,
+.practice-verdict-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  margin-top: 8px;
+}
+
+.practice-scorecard {
+  background: var(--color-green-bg);
+  border: 4px solid var(--color-green);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+}
+
+.practice-score-title {
+  font-size: var(--heading-size);
+  color: var(--color-green);
+}
+
+.practice-score-summary {
+  font-size: var(--body-size);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.practice-habits {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  background: var(--color-white);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.practice-habit-item {
+  font-size: var(--body-size);
+  line-height: 1.5;
+}
+
+/* ---- OFFLINE & INSTALL HELP ---- */
+.offline-line {
+  background: #e8eef5;
+  color: #1f3b5c;
+  border: 2px solid var(--color-blue);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.install-help-card {
+  background: var(--color-white);
+  border: 2px solid var(--color-green);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.install-help-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+.install-help-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.install-help-dismiss {
+  align-self: flex-start;
+  font-family: var(--font-stack);
+  font-size: 18px;
+  font-weight: 700;
+  padding: 10px 18px;
+  min-height: 48px;
+  border: 2px solid var(--color-green);
+  border-radius: 10px;
+  background: var(--color-green-bg);
+  color: var(--color-green-dark);
+  cursor: pointer;
+}
+
+.install-help-dismiss:hover {
+  background: #d5ecd6;
+}
+
+/* ---- SACH YA JHOOTH CARDS ---- */
+.fact-cards-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  text-align: center;
+}
+
+.fact-card {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  border: 4px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  touch-action: pan-y;
+}
+
+.fact-card-true {
+  border-color: var(--color-green);
+  background: var(--color-green-bg);
+}
+
+.fact-card-false {
+  border-color: var(--color-red);
+  background: var(--color-red-bg);
+}
+
+.fact-claim {
+  font-size: var(--body-size);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.fact-answer-badge {
+  align-self: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.badge-sach {
+  background: var(--color-green);
+}
+
+.badge-jhooth {
+  background: var(--color-red);
+}
+
+.fact-explanation {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.fact-nav-buttons {
+  display: flex;
+  gap: var(--spacing);
+}
+
+.fact-nav-buttons .big-button {
+  flex: 1;
 }
 
 /* ---- FOOTER (persistent buttons) ---- */

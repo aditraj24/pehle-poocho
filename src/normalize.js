@@ -257,6 +257,20 @@ export function levenshtein(a, b) {
 }
 
 /**
+ * Common everyday words that are edit-distance 1 from a keyword and must NOT fuzzy-match it.
+ * Maps token -> Set of keywords it must not fuzzy-match.
+ */
+const FUZZY_EXCLUSIONS = {
+  office: new Set(['officer']),
+};
+
+function canFuzzyMatch(token, target) {
+  if (target.length < 6 || token.length < 5) return false;
+  if (FUZZY_EXCLUSIONS[token]?.has(target)) return false;
+  return levenshtein(token, target) <= 1;
+}
+
+/**
  * fuzzyIncludes(tokens, term):
  * - Exact match first
  * - For single-word terms of length >= 6, allow Levenshtein distance <= 1
@@ -275,7 +289,7 @@ export function fuzzyIncludes(tokens, term) {
     for (const token of tokens) {
       if (token === target) return true;
       // Fuzzy: for terms of length >= 6, allow edit distance <= 1
-      if (target.length >= 6 && token.length >= 5 && levenshtein(token, target) <= 1) {
+      if (canFuzzyMatch(token, target)) {
         return true;
       }
     }
@@ -301,7 +315,7 @@ function matchMultiWord(tokens, tokenIdx, parts, partIdx, fillerCount) {
   const target = parts[partIdx];
   const token = tokens[tokenIdx];
 
-  if (token === target || (target.length >= 6 && levenshtein(token, target) <= 1)) {
+  if (token === target || canFuzzyMatch(token, target)) {
     return matchMultiWord(tokens, tokenIdx + 1, parts, partIdx + 1, 0);
   }
 

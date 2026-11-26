@@ -357,9 +357,10 @@ export function hasHindiVoice() {
  *
  * @param {string} text - Text to speak
  * @param {string} lang - Language code (default: 'hi-IN')
+ * @param {{ rate?: number, pitch?: number }} [options] - Optional voice rate/pitch overrides
  * @returns {Promise<void>}
  */
-export function speak(text, lang = 'hi-IN') {
+export function speak(text, lang = 'hi-IN', options = {}) {
   return new Promise((resolve) => {
     if (typeof window === 'undefined' || !window.speechSynthesis) {
       resolve();
@@ -375,8 +376,8 @@ export function speak(text, lang = 'hi-IN') {
 
     const startSpeech = () => {
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.85;
-      utterance.pitch = 1;
+      utterance.rate = typeof options.rate === 'number' ? options.rate : 0.85;
+      utterance.pitch = typeof options.pitch === 'number' ? options.pitch : 1;
 
       const voice = findVoice(lang);
       if (voice) {

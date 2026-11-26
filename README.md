@@ -73,6 +73,13 @@ This app requires **ZERO secret keys and ZERO environment variables**. It makes 
 
 For judges testing on machines without a microphone: tap **"Demo"** on the home screen to try four pre-built scenarios that run through the full pipeline without needing a mic.
 
+## New Features (Phases 8–12)
+
+- **"Why I Think So" Explanations**: Each verdict lists plain-language Hindi/English reasons for every matched signal group, a rule-of-thumb reminder on fraud verdicts (*"Asli police ya bank phone par paisa nahi maangte"*), and a **"क्यों? / Why?"** button to read the reasons aloud on demand.
+- **Practice Mode (Abhyas)**: A guided family practice mode with 3 scripted scam scenarios (`src/practiceScripts.js`: police/CBI arrest, bank KYC, courier parcel) in Hindi and English. The fake caller speaks at a different voice rate/pitch, a clear **"Abhyas"** banner stays visible on every screen, and a 3-habit scorecard celebrates putting the phone on hold, checking with Pehle Poochho, and sending no money.
+- **Installable PWA**: Includes `public/manifest.webmanifest`, locally generated 192×192 and 512×512 PNG icons plus SVG icon, a same-origin-only service worker (`public/sw.js`, served with `Cache-Control: no-cache, no-store, must-revalidate` in `nginx.conf`) for offline screens/rules/demo/practice, an offline indicator (*"Awaaz pehchaan ke liye internet chahiye"*), and a one-time dismissible Android Chrome *"Add to home screen"* help card.
+- **Sach ya Jhooth? Cards**: 8 local swipeable and button-paged True/False awareness cards (`src/factCards.js`) in Hindi and English, each with a speak button.
+
 ## Architecture
 
 ```
@@ -172,15 +179,37 @@ Two or more "yes" answers → upgrades to FRAUD. Otherwise stays UNSURE (never d
 
 ```bash
 npm test
+npm run eval
 ```
 
 Test suite (`tests/normalize.test.js`, `tests/rules.test.js`, `tests/integration.test.js`) covers:
 - Pure Hindi, English, Hinglish, and Devanagari inputs
-- Spelling variants, nukta stripping, and fuzzy matching
-- Each hard override rule
+- Spelling variants, nukta stripping, fuzzy matching, and false-friend guards (e.g., `office` vs `officer`)
+- Each hard override rule and per-group human-readable reasons
 - Single-group unsure verdicts and zero-keyword normal calls
 - Edge cases (empty string, very long input, mixed case, unsupported scripts)
-- Follow-up question logic, voice yes/no parsing, demo scenarios, family links, and SSR rendering
+- Follow-up question logic, voice yes/no parsing, demo scenarios, practice scripts, fact cards, PWA manifest/service worker checks, family links, and SSR rendering
+
+## Accuracy (rule-based, on our own 60-sample set)
+
+> **Note:** This 60-sample dataset (`tests/evalSet.json`, evaluated via `npm run eval`) is small and self-written (30 scams, 20 normal calls, 10 ambiguous calls across Hindi, Hinglish, Devanagari, English, and common typos). It measures rule coverage on representative patterns, not real-world call distribution.
+
+| Metric | Value |
+|--------|-------|
+| **Scam Recall (`fraud` → `fraud`)** | **100.0% (30 / 30)** |
+| **Scam Precision** | **100.0% (30 / 30)** |
+| **Scam F1 Score** | **100.0%** |
+| **Normal calls flagged as `fraud` (FP rate)** | **0.0% (0 / 20)** |
+| **Normal calls flagged as `unsure`** | **0.0% (0 / 20)** |
+| **Exact 3-class accuracy** | **100.0% (60 / 60)** |
+
+### Confusion Matrix (Actual rows × Predicted columns)
+
+| Actual \ Predicted | `fraud` | `unsure` | `none` |
+|--------------------|---------|----------|--------|
+| **`fraud` (30)** | 30 | 0 | 0 |
+| **`unsure` (10)** | 0 | 10 | 0 |
+| **`none` (20)** | 0 | 0 | 20 |
 
 For manual Speech API testing in Chrome, open `#/speechtest`.
 
@@ -213,12 +242,12 @@ For manual Speech API testing in Chrome, open `#/speechtest`.
 
 ## Privacy
 
-- **No data stored** except family contact name/phone in localStorage
+- **No data stored** except family contact name/phone, UI preferences (language, bigger text), and install-help dismissal flag in `localStorage`
 - **No audio recorded or saved** — ever
 - **No transcripts stored** — ever
 - **No external API calls** — no data leaves the device
 - **No tracking or analytics**
-- **No cookies** (only localStorage for settings)
+- **No cookies** (only `localStorage` for settings)
 
 ## Tech Stack
 

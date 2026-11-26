@@ -3,11 +3,15 @@
  * family alert links, i18n completeness, speech fallback safety, and SSR component rendering.
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import demoScenarios from '../src/demoScenarios.js';
+import practiceScripts, { getFullScriptText } from '../src/practiceScripts.js';
+import factCards from '../src/factCards.js';
 import { analyze, applyAnswers } from '../src/rules.js';
 import {
   buildAlertText,
@@ -25,6 +29,14 @@ import ReportCard from '../src/components/ReportCard.jsx';
 import DemoPanel from '../src/components/DemoPanel.jsx';
 import SettingsPanel from '../src/components/SettingsPanel.jsx';
 import SpeechTest from '../src/components/SpeechTest.jsx';
+import {
+  PracticeBanner,
+  PracticeHome,
+  PracticeStep,
+  PracticeScoreCard,
+} from '../src/components/PracticePanel.jsx';
+import InstallHelpCard from '../src/components/InstallHelpCard.jsx';
+import FactCardsPanel from '../src/components/FactCardsPanel.jsx';
 
 describe('Demo scenarios end-to-end pipeline', () => {
   it('has 4 scenarios matching expected verdicts', () => {
@@ -123,6 +135,18 @@ describe('Component SSR render verification', () => {
       expect(html).toContain('aria-live="assertive"');
       expect(html).toContain('role="alert"');
     }
+
+    const fraudHtml = renderToStaticMarkup(
+      React.createElement(VerdictCard, {
+        verdict: 'fraud',
+        reasons: [{ group: 'AUTHORITY', hi: 'उन्होंने पुलिस या CBI का नाम लिया।', en: 'They claimed to be from the police or CBI.' }],
+        lang: 'hi',
+        onExplain: () => {},
+      })
+    );
+    expect(fraudHtml).toContain('असली पुलिस या बैंक फ़ोन पर पैसा नहीं माँगते।');
+    expect(fraudHtml).toContain('उन्होंने पुलिस या CBI का नाम लिया।');
+    expect(fraudHtml).toContain('क्यों?');
   });
 
   it('renders ReportCard with tel:1930 helpline link', () => {
@@ -152,5 +176,126 @@ describe('Component SSR render verification', () => {
     );
     expect(speechTestHtml).toContain('#/speechtest');
     expect(speechTestHtml).toContain('SpeechRecognition supported');
+  });
+});
+
+describe('Practice mode (Phase 9)', () => {
+  it('provides 3 scenarios with Hindi and English lines', () => {
+    expect(practiceScripts.length).toBe(3);
+    for (const script of practiceScripts) {
+      expect(script.id).toBeTruthy();
+      expect(script.title.hi).toBeTruthy();
+      expect(script.title.en).toBeTruthy();
+      expect(script.lines.length).toBeGreaterThanOrEqual(4);
+      for (const line of script.lines) {
+        expect(line.hi).toBeTruthy();
+        expect(line.en).toBeTruthy();
+      }
+    }
+  });
+
+  it('every practice script passes through rules.analyze as fraud in both hi and en', () => {
+    for (const script of practiceScripts) {
+      for (const lang of ['hi', 'en']) {
+        const fullText = getFullScriptText(script, lang);
+        const result = analyze(fullText);
+        expect(result.verdict, `${script.id} (${lang}) should be fraud`).toBe('fraud');
+      }
+    }
+  });
+
+  it('renders PracticeBanner, PracticeHome, PracticeStep, and PracticeScoreCard', () => {
+    const bannerHtml = renderToStaticMarkup(React.createElement(PracticeBanner, { lang: 'hi' }));
+    expect(bannerHtml).toContain('Abhyas');
+
+    const homeHtml = renderToStaticMarkup(
+      React.createElement(PracticeHome, { lang: 'hi', onSelectScenario: () => {}, onExit: () => {} })
+    );
+    expect(homeHtml).toContain('नकली पुलिस');
+    expect(homeHtml).toContain('नकली बैंक KYC');
+    expect(homeHtml).toContain('नकली कूरियर');
+
+    const stepHtml = renderToStaticMarkup(
+      React.createElement(PracticeStep, {
+        scenario: practiceScripts[0],
+        lineIndex: 0,
+        lang: 'hi',
+      })
+    );
+    expect(stepHtml).toContain('यहाँ फ़ोन hold पर रखिए और बोलो दबाइए');
+
+    const scoreHtml = renderToStaticMarkup(
+      React.createElement(PracticeScoreCard, { lang: 'hi' })
+    );
+    expect(scoreHtml).toContain('दोबारा अभ्यास करें');
+    expect(scoreHtml).toContain('hold पर रखा');
+  });
+});
+
+describe('PWA manifest, service worker, and install help (Phase 11)', () => {
+  it('has a valid manifest.webmanifest with standalone display and local 192/512 icons', () => {
+    const manifestPath = path.resolve(process.cwd(), 'public/manifest.webmanifest');
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    expect(manifest.name).toBe('Pehle Poochho');
+    expect(manifest.short_name).toBe('Pehle Poochho');
+    expect(manifest.display).toBe('standalone');
+    const sizes = manifest.icons.map(i => i.sizes);
+    expect(sizes).toContain('192x192');
+    expect(sizes).toContain('512x512');
+    for (const icon of manifest.icons) {
+      expect(icon.src.startsWith('/')).toBe(true);
+      const assetPath = path.resolve(process.cwd(), 'public', icon.src.slice(1));
+      expect(fs.existsSync(assetPath)).toBe(true);
+    }
+  });
+
+  it('service worker caches only same-origin files and references no external URLs', () => {
+    const swPath = path.resolve(process.cwd(), 'public/sw.js');
+    const swSource = fs.readFileSync(swPath, 'utf8');
+    expect(swSource).toContain('url.origin !== self.location.origin');
+    expect(swSource).toContain("url.pathname === '/sw.js'");
+    expect(swSource).not.toMatch(/https?:\/\//i);
+  });
+
+  it('nginx.conf prevents long-term caching of sw.js', () => {
+    const nginxPath = path.resolve(process.cwd(), 'nginx.conf');
+    const nginxConf = fs.readFileSync(nginxPath, 'utf8');
+    expect(nginxConf).toContain('location = /sw.js');
+    expect(nginxConf).toContain('no-cache, no-store, must-revalidate');
+  });
+
+  it('renders InstallHelpCard with Hindi Android Chrome steps', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(InstallHelpCard, { lang: 'hi', onDismiss: () => {} })
+    );
+    expect(html).toContain('Home Screen');
+    expect(html).toContain('Chrome');
+    expect(html).toContain('Add to Home screen');
+  });
+});
+
+describe('Sach ya Jhooth cards (Phase 12)', () => {
+  it('provides 8 bilingual fact cards with claim, answer, and explanation', () => {
+    expect(factCards.length).toBe(8);
+    for (const card of factCards) {
+      expect(card.id).toBeTruthy();
+      expect(typeof card.isTrue).toBe('boolean');
+      expect(card.claim.hi).toBeTruthy();
+      expect(card.claim.en).toBeTruthy();
+      expect(card.answer.hi).toBeTruthy();
+      expect(card.answer.en).toBeTruthy();
+      expect(card.explanation.hi).toBeTruthy();
+      expect(card.explanation.en).toBeTruthy();
+    }
+  });
+
+  it('renders FactCardsPanel with claim, answer, speak button, and navigation', () => {
+    const htmlHi = renderToStaticMarkup(
+      React.createElement(FactCardsPanel, { lang: 'hi', onSpeak: () => {}, onBack: () => {} })
+    );
+    expect(htmlHi).toContain('digital arrest');
+    expect(htmlHi).toContain('झूठ');
+    expect(htmlHi).toContain('इस कार्ड को सुनें');
+    expect(htmlHi).toContain('1 / 8');
   });
 });

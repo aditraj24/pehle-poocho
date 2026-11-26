@@ -87,6 +87,11 @@ describe('fuzzyIncludes', () => {
     expect(fuzzyIncludes(['cbj'], 'cbi')).toBe(false);
   });
 
+  it('does not fuzzy match common false-friend "office" to "officer"', () => {
+    expect(fuzzyIncludes(['office'], 'officer')).toBe(false);
+    expect(fuzzyIncludes(['oficer'], 'officer')).toBe(true);
+  });
+
   it('matches multi-word terms as consecutive tokens', () => {
     expect(fuzzyIncludes(['safe', 'account'], 'safe account')).toBe(true);
   });

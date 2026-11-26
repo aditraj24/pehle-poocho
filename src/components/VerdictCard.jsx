@@ -8,11 +8,13 @@ import BigButton from './BigButton.jsx';
  */
 export default function VerdictCard({
   verdict,
+  reasons = [],
   lang = 'hi',
   onFamily,
   onReport,
   onRestart,
   onRepeat,
+  onExplain,
 }) {
   const configs = {
     fraud: {
@@ -48,7 +50,32 @@ export default function VerdictCard({
       <h2 className="verdict-label">{t(config.labelKey, lang)}</h2>
       <p className="verdict-message">{t(config.messageKey, lang)}</p>
 
+      {verdict === 'fraud' && (
+        <p className="verdict-rule-of-thumb">{t('ruleOfThumb', lang)}</p>
+      )}
+
+      {reasons.length > 0 && (
+        <div className="verdict-reasons-box" aria-label={t('reasonsHeading', lang)}>
+          <p className="verdict-reasons-heading">{t('reasonsHeading', lang)}</p>
+          <ul className="verdict-reasons">
+            {reasons.map((reason) => (
+              <li key={reason.group} className="verdict-reason-item">
+                {reason[lang] || reason.hi}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <div className="verdict-actions">
+        {reasons.length > 0 && onExplain && (
+          <BigButton
+            onClick={onExplain}
+            label={t('whyButton', lang)}
+            color="white"
+            icon="🤔"
+          />
+        )}
         {onRepeat && (
           <BigButton
             onClick={onRepeat}
