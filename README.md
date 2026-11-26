@@ -256,7 +256,3 @@ For manual Speech API testing in Chrome, open `#/speechtest`.
 - System fonts only (no external fonts/CDN)
 - Docker: multi-stage build (node:20-alpine → nginx:alpine)
 - Zero dependencies beyond React, Vite, and vitest
-
-## License
-
-MIT
