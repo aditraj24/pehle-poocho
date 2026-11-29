@@ -1,11 +1,11 @@
 import React from 'react';
 
 /**
- * Transcript - Shows live transcript text in large font.
- * Uses aria-live for accessibility.
+ * Transcript — live speech transcript card with optional "AAP BOLE" label.
+ * Uses aria-live="polite" for accessibility.
  */
-export default function Transcript({ text, isInterim = false, lang = 'hi' }) {
-  if (!text) return null;
+export default function Transcript({ text, isInterim = false, lang = 'hi', showLabel = false }) {
+  if (!text && !isInterim) return null;
 
   return (
     <div
@@ -15,8 +15,17 @@ export default function Transcript({ text, isInterim = false, lang = 'hi' }) {
       lang={lang === 'hi' ? 'hi' : 'en'}
       role="status"
     >
-      <p className="transcript-text">{text}</p>
-      {isInterim && <span className="transcript-dots" aria-hidden="true">...</span>}
+      {showLabel && (
+        <span className="transcript-label" aria-hidden="true">
+          {lang === 'hi' ? 'AAP BOLE' : 'YOU SAID'}
+        </span>
+      )}
+      {text && <p className="transcript-text">{text}</p>}
+      {isInterim && (
+        <span className="transcript-dots" aria-hidden="true">
+          <span /><span /><span />
+        </span>
+      )}
     </div>
   );
 }

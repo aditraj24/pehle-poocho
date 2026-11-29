@@ -4,7 +4,7 @@ import BigButton from './BigButton.jsx';
 import demoScenarios from '../demoScenarios.js';
 
 /**
- * DemoPanel - Shows sample call scenarios with transcripts and Play buttons.
+ * DemoPanel — sample call scenarios with transcripts and Play buttons.
  */
 export default function DemoPanel({ lang = 'hi', onPlay, onBack }) {
   return (
@@ -19,13 +19,13 @@ export default function DemoPanel({ lang = 'hi', onPlay, onBack }) {
               {scenario.description[lang] || scenario.description.hi}
             </p>
             <blockquote className="demo-scenario-transcript">
-              “{scenario.transcript}”
+              "{scenario.transcript}"
             </blockquote>
             <BigButton
               onClick={() => onPlay(scenario)}
               label={t('playButton', lang)}
               color="green"
-              icon="▶️"
+              height={56}
             />
           </div>
         ))}
@@ -36,7 +36,8 @@ export default function DemoPanel({ lang = 'hi', onPlay, onBack }) {
           onClick={onBack}
           label={t('backButton', lang)}
           color="gray"
-          icon="↩️"
+          variant="ghost"
+          height={52}
         />
       </div>
     </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { t } from '../i18n.js';
 import BigButton from './BigButton.jsx';
+import { PhoneIcon } from './Icons.jsx';
 import {
   buildWhatsAppLink,
   buildSmsLink,
@@ -8,9 +9,8 @@ import {
 } from '../familyAlert.js';
 
 /**
- * FamilyCard - Asks "Parivaar ko batayein?" with Haan/Nahi first.
- * If Haan, shows WhatsApp / SMS alert links (or demo card if no number saved).
- * Never sends automatically - user must tap the link.
+ * FamilyCard — confirm then show WhatsApp / SMS alert links.
+ * Never sends automatically. User must tap the link.
  */
 export default function FamilyCard({ lang = 'hi', onDone, onSettings }) {
   const [confirmed, setConfirmed] = useState(false);
@@ -18,25 +18,15 @@ export default function FamilyCard({ lang = 'hi', onDone, onSettings }) {
   const hasContact = contact && contact.phone;
 
   const whatsappLink = hasContact ? buildWhatsAppLink(contact.phone, lang) : null;
-  const smsLink = hasContact ? buildSmsLink(contact.phone, lang) : null;
+  const smsLink      = hasContact ? buildSmsLink(contact.phone, lang) : null;
 
   if (!confirmed) {
     return (
       <div className="family-card" lang={lang === 'hi' ? 'hi' : 'en'}>
-        <h2 className="family-title">👨‍👩‍👧 {t('familyAsk', lang)}</h2>
+        <h2 className="family-title">{t('familyAsk', lang)}</h2>
         <div className="confirm-buttons">
-          <BigButton
-            onClick={() => setConfirmed(true)}
-            label={t('yesButton', lang)}
-            color="green"
-            icon="✅"
-          />
-          <BigButton
-            onClick={onDone}
-            label={t('noButton', lang)}
-            color="red"
-            icon="❌"
-          />
+          <BigButton onClick={() => setConfirmed(true)} label={t('yesButton', lang)} color="green" height={68} />
+          <BigButton onClick={onDone}                   label={t('noButton', lang)}  color="gray"  height={68} variant="outline" />
         </div>
       </div>
     );
@@ -44,14 +34,17 @@ export default function FamilyCard({ lang = 'hi', onDone, onSettings }) {
 
   return (
     <div className="family-card" lang={lang === 'hi' ? 'hi' : 'en'}>
-      <h2 className="family-title">👨‍👩‍👧 {t('familyAsk', lang)}</h2>
+      <h2 className="family-title">{t('familyAsk', lang)}</h2>
 
       {hasContact ? (
         <div className="family-contact-info">
-          <p className="family-name">
-            {t('familyNameLabel', lang)}: <strong>{contact.name || '—'}</strong>
-          </p>
-          <p className="family-alert-info">{t('familyAlertSent', lang)}</p>
+          {/* Message preview */}
+          <div className="family-preview-card">
+            <p className="family-preview-label">
+              {lang === 'hi' ? `MESSAGE — ${contact.name || ''}` : `MESSAGE TO ${contact.name || ''}`}
+            </p>
+            <p className="family-preview-msg">{t('familyDemoMsg', lang)}</p>
+          </div>
 
           <div className="family-links">
             {whatsappLink && (
@@ -59,15 +52,16 @@ export default function FamilyCard({ lang = 'hi', onDone, onSettings }) {
                 href={whatsappLink}
                 label={t('whatsappButton', lang)}
                 color="green"
-                icon="💬"
+                height={68}
               />
             )}
             {smsLink && (
               <BigButton
                 href={smsLink}
                 label={t('smsButton', lang)}
-                color="blue"
-                icon="📱"
+                color="green"
+                variant="outline"
+                height={68}
               />
             )}
           </div>
@@ -83,19 +77,14 @@ export default function FamilyCard({ lang = 'hi', onDone, onSettings }) {
           <BigButton
             onClick={onSettings}
             label={t('noNumberSet', lang)}
-            color="orange"
-            icon="⚙️"
+            color="blue"
+            variant="outline"
           />
         </div>
       )}
 
       <div className="family-done">
-        <BigButton
-          onClick={onDone}
-          label={t('nextButton', lang)}
-          color="gray"
-          icon="➡️"
-        />
+        <BigButton onClick={onDone} label={t('nextButton', lang)} color="gray" height={52} />
       </div>
     </div>
   );

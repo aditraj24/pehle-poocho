@@ -1,4 +1,5 @@
 import React, { useReducer, useEffect, useRef, useState } from 'react';
+import { ShieldIcon, MicIcon, StopIcon, SpeakerIcon } from './components/Icons.jsx';
 import { t } from './i18n.js';
 import { analyze, applyAnswers, followUpQuestions, parseYesNo } from './rules.js';
 import { detectUnsupportedScript } from './normalize.js';
@@ -729,9 +730,14 @@ export default function App() {
   return (
     <div className={appClass}>
       <header className="app-header">
-        <h1 className="app-title" lang={lang === 'hi' ? 'hi' : 'en'}>
-          {t('appTitle', lang)}
-        </h1>
+        <div className="topbar-brand">
+          <span className="topbar-shield" aria-hidden="true">
+            <ShieldIcon size={30} strokeWidth={2} />
+          </span>
+          <span className="app-title" lang={lang === 'hi' ? 'hi' : 'en'}>
+            {t('appTitle', lang)}
+          </span>
+        </div>
         <LanguageToggle
           lang={lang}
           onToggle={() => handleLangChange(lang === 'hi' ? 'en' : 'hi')}
@@ -746,7 +752,7 @@ export default function App() {
 
       {isOffline && (
         <div className="offline-line" role="status">
-          📵 {t('offlineNotice', lang)}
+          {t('offlineNotice', lang)}
         </div>
       )}
 
@@ -758,40 +764,53 @@ export default function App() {
           <div className="screen screen-home">
             <HoldReminder lang={lang} />
 
-            <div className="home-main-action">
-              <BigButton
-                onClick={handleStartListening}
-                label={t('boloButton', lang)}
-                color="green"
-                icon="🎤"
-                className="bolo-button"
-              />
+            <div className="home-center">
+              <div className="bolo-outer">
+                <button
+                  className="bolo-button"
+                  onClick={handleStartListening}
+                  aria-label={lang === 'hi' ? 'बोलो, speak' : 'Bolo, speak'}
+                >
+                  <span className="btn-icon" aria-hidden="true">
+                    <MicIcon size={72} strokeWidth={1.8} />
+                  </span>
+                  <span className="bolo-label" lang={lang === 'hi' ? 'hi' : 'en'}>
+                    {t('boloButton', lang)}
+                  </span>
+                </button>
+              </div>
+              <p className="home-caption" lang={lang === 'hi' ? 'hi' : 'en'}>
+                {lang === 'hi'
+                  ? 'Dabaiye aur bataiye,\nkya hua?'
+                  : 'Press and tell us\nwhat happened.'}
+              </p>
             </div>
 
             <div className="home-secondary">
               <BigButton
                 onClick={() => dispatch({ type: 'GO_DEMO' })}
-                label={t('demoButton', lang)}
-                color="blue"
-                icon="▶️"
+                label={lang === 'hi' ? 'Demo' : 'Demo'}
+                color="green"
+                variant="outline"
               />
               <BigButton
                 onClick={() => dispatch({ type: 'GO_PRACTICE' })}
-                label={t('practiceButton', lang)}
-                color="orange"
-                icon="🎓"
+                label={lang === 'hi' ? 'Abhyas' : 'Practice'}
+                color="green"
+                variant="outline"
               />
+            </div>
+
+            <div className="home-extra">
               <BigButton
                 onClick={() => dispatch({ type: 'GO_FACT_CARDS' })}
                 label={t('factCardsButton', lang)}
                 color="white"
-                icon="🃏"
               />
               <BigButton
                 onClick={() => dispatch({ type: 'GO_SETTINGS' })}
                 label={t('settingsButton', lang)}
                 color="gray"
-                icon="⚙️"
               />
             </div>
 
@@ -810,18 +829,33 @@ export default function App() {
         {/* LISTENING SCREEN */}
         {screen === STATES.LISTENING && (
           <div className="screen screen-listening">
-            <MicStatus isListening={true} />
-            <h2 className="listening-title">{t('listening', lang)}</h2>
-            <p className="listening-hint">{t('listeningHint', lang)}</p>
+            <h2 className="listening-title" lang={lang === 'hi' ? 'hi' : 'en'}>
+              {t('listening', lang)}
+            </h2>
 
-            <Transcript text={interimText || transcript} isInterim={!!interimText} lang={lang} />
+            <div className="listening-circles" aria-hidden="true">
+              <span className="ring ring-outer" />
+              <span className="ring ring-mid" />
+              <span className="ring ring-inner">
+                <MicIcon size={56} strokeWidth={1.8} />
+              </span>
+            </div>
+
+            <Transcript
+              text={interimText || transcript}
+              isInterim={!!interimText}
+              lang={lang}
+              showLabel
+            />
 
             <BigButton
               onClick={handleStopListening}
               label={t('stopButton', lang)}
               color="red"
-              icon="⏹️"
+              icon={<StopIcon size={24} />}
               className="stop-button"
+              height={72}
+              fontSize="26px"
             />
           </div>
         )}
@@ -829,22 +863,14 @@ export default function App() {
         {/* CONFIRM SCREEN */}
         {screen === STATES.CONFIRM && (
           <div className="screen screen-confirm">
-            <h2 className="confirm-title">{t('confirmQuestion', lang)}</h2>
+            <h2 className="confirm-title" lang={lang === 'hi' ? 'hi' : 'en'}>
+              {t('confirmQuestion', lang)}
+            </h2>
             <p className="listening-hint">{t('speakYesNoHint', lang)}</p>
             <Transcript text={transcript} lang={lang} />
             <div className="confirm-buttons">
-              <BigButton
-                onClick={() => handleConfirm(true)}
-                label={t('yesButton', lang)}
-                color="green"
-                icon="✅"
-              />
-              <BigButton
-                onClick={() => handleConfirm(false)}
-                label={t('noButton', lang)}
-                color="red"
-                icon="❌"
-              />
+              <BigButton onClick={() => handleConfirm(true)}  label={t('yesButton', lang)} color="green" height={68} />
+              <BigButton onClick={() => handleConfirm(false)} label={t('noButton', lang)}  color="red"   height={68} />
             </div>
           </div>
         )}
@@ -852,17 +878,21 @@ export default function App() {
         {/* ANALYZING SCREEN */}
         {screen === STATES.ANALYZING && (
           <div className="screen screen-analyzing">
-            <div className="analyzing-spinner" aria-hidden="true">🔍</div>
-            <h2>{t('checkingLabel', lang)}</h2>
-            {transcript && (
-              <Transcript text={transcript} lang={lang} />
-            )}
+            <div className="analyzing-ring" role="status" aria-label={t('checkingLabel', lang)} aria-hidden="true" />
+            <p className="analyzing-label" lang={lang === 'hi' ? 'hi' : 'en'}>
+              {t('checkingLabel', lang)}
+            </p>
+            {transcript && <Transcript text={transcript} lang={lang} />}
           </div>
         )}
 
         {/* VERDICT SCREENS */}
         {(screen === STATES.VERDICT_FRAUD || screen === STATES.VERDICT_UNSURE || screen === STATES.VERDICT_NONE) && (
-          <div className="screen screen-verdict">
+          <div className={`screen ${
+            screen === STATES.VERDICT_FRAUD  ? 'screen-verdict-fraud'  :
+            screen === STATES.VERDICT_UNSURE ? 'screen-verdict-unsure' :
+                                               'screen-verdict-none'
+          }`}>
             <VerdictCard
               verdict={analysisResult?.verdict || 'none'}
               reasons={analysisResult?.reasons || []}
@@ -879,7 +909,6 @@ export default function App() {
                   onClick={() => handleVerdictAction('questions')}
                   label={t('askMoreQuestions', lang)}
                   color="orange"
-                  icon="❓"
                 />
               </div>
             )}
@@ -887,23 +916,15 @@ export default function App() {
               <div className="practice-verdict-nav">
                 {practiceLineIndex + 1 < currentPracticeScenario.lines.length && (
                   <BigButton
-                    onClick={() => {
-                      stopSpeaking();
-                      dispatch({ type: 'PRACTICE_NEXT_LINE' });
-                    }}
+                    onClick={() => { stopSpeaking(); dispatch({ type: 'PRACTICE_NEXT_LINE' }); }}
                     label={t('practiceNextLine', lang)}
                     color="green"
-                    icon="➡️"
                   />
                 )}
                 <BigButton
-                  onClick={() => {
-                    stopSpeaking();
-                    dispatch({ type: 'PRACTICE_FINISH' });
-                  }}
+                  onClick={() => { stopSpeaking(); dispatch({ type: 'PRACTICE_FINISH' }); }}
                   label={t('practiceFinish', lang)}
                   color="blue"
-                  icon="🏁"
                 />
               </div>
             )}
@@ -912,8 +933,7 @@ export default function App() {
 
         {/* QUESTIONS SCREEN */}
         {screen === STATES.QUESTIONS && (
-          <div className="screen screen-questions">
-            <p className="listening-hint">{t('speakYesNoHint', lang)}</p>
+          <div className="screen screen-questions screen-verdict-unsure">
             {currentQuestion < followUpQuestions.length && (
               <QuestionCard
                 question={followUpQuestions[currentQuestion][lang] || followUpQuestions[currentQuestion].hi}
@@ -935,7 +955,7 @@ export default function App() {
             {errorKind === 'other-language' && (
               <div className="notice-bar" role="note">{t('otherLanguageError', lang)}</div>
             )}
-            <h2>{t('buttonModeTitle', lang)}</h2>
+            <h2 className="confirm-title" lang={lang === 'hi' ? 'hi' : 'en'}>{t('buttonModeTitle', lang)}</h2>
             <p className="button-mode-info">{t('buttonModeInfo', lang)}</p>
 
             {currentQuestion < followUpQuestions.length && (
@@ -949,45 +969,17 @@ export default function App() {
             )}
 
             <div className="button-mode-fallback">
-              <BigButton
-                onClick={() => dispatch({ type: 'GO_SAFE_DEFAULT' })}
-                label={t('safeDefaultButton', lang)}
-                color="red"
-                icon="🛡️"
-              />
-              <BigButton
-                onClick={() => dispatch({ type: 'GO_DEMO' })}
-                label={t('demoButton', lang)}
-                color="blue"
-                icon="▶️"
-              />
-              <BigButton
-                onClick={() => dispatch({ type: 'GO_PRACTICE' })}
-                label={t('practiceButton', lang)}
-                color="orange"
-                icon="🎓"
-              />
-              <BigButton
-                onClick={() => dispatch({ type: 'GO_FACT_CARDS' })}
-                label={t('factCardsButton', lang)}
-                color="white"
-                icon="🃏"
-              />
-              <BigButton
-                onClick={() => dispatch({ type: 'GO_SETTINGS' })}
-                label={t('settingsButton', lang)}
-                color="gray"
-                icon="⚙️"
-              />
+              <BigButton onClick={() => dispatch({ type: 'GO_SAFE_DEFAULT' })} label={t('safeDefaultButton', lang)} color="red" />
+              <BigButton onClick={() => dispatch({ type: 'GO_DEMO' })}         label={t('demoButton', lang)}        color="blue" />
+              <BigButton onClick={() => dispatch({ type: 'GO_PRACTICE' })}     label={t('practiceButton', lang)}    color="orange" />
+              <BigButton onClick={() => dispatch({ type: 'GO_FACT_CARDS' })}   label={t('factCardsButton', lang)}   color="white" />
+              <BigButton onClick={() => dispatch({ type: 'GO_SETTINGS' })}     label={t('settingsButton', lang)}    color="gray" />
             </div>
 
             {!installHelpDismissed && (
               <InstallHelpCard
                 lang={lang}
-                onDismiss={() => {
-                  saveInstallHelpDismissed();
-                  setInstallHelpDismissed(true);
-                }}
+                onDismiss={() => { saveInstallHelpDismissed(); setInstallHelpDismissed(true); }}
               />
             )}
           </div>
@@ -995,24 +987,18 @@ export default function App() {
 
         {/* SAFE DEFAULT SCREEN */}
         {screen === STATES.SAFE_DEFAULT && (
-          <div className="screen screen-verdict">
+          <div className="screen screen-verdict-fraud">
             <div className="verdict-card verdict-fraud" role="alert" aria-live="assertive">
-              <div className="verdict-icon" aria-hidden="true">🛡️</div>
-              <h2 className="verdict-label">{t('safeDefaultTitle', lang)}</h2>
+              <div className="verdict-icon" aria-hidden="true" style={{fontSize:'52px'}}>
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{color:'var(--red)'}}>
+                  <path d="M12 2l8 3v7c0 5-4 9-8 10C8 21 4 17 4 12V5l8-3z"/>
+                </svg>
+              </div>
+              <h2 className="verdict-label" lang={lang === 'hi' ? 'hi' : 'en'}>{t('safeDefaultTitle', lang)}</h2>
               <p className="verdict-message">{t('safeDefault', lang)}</p>
               <div className="verdict-actions">
-                <BigButton
-                  onClick={() => handleVerdictAction('family')}
-                  label={t('familyAsk', lang)}
-                  color="blue"
-                  icon="👨‍👩‍👧"
-                />
-                <BigButton
-                  onClick={() => handleVerdictAction('report')}
-                  label={t('reportTitle', lang)}
-                  color="orange"
-                  icon="📋"
-                />
+                <BigButton onClick={() => handleVerdictAction('family')} label={t('familyAsk', lang)}   color="blue" />
+                <BigButton onClick={() => handleVerdictAction('report')} label={t('reportTitle', lang)} color="orange" />
               </div>
             </div>
           </div>
@@ -1022,27 +1008,16 @@ export default function App() {
         {screen === STATES.MIC_ERROR && (
           <div className="screen screen-mic-error">
             <MicStatus hasError={true} />
-            <h2 className="error-title">
-              {errorKind === 'not-allowed' && t('micPermissionError', lang)}
+            <p className="error-title" role="alert">
+              {errorKind === 'not-allowed'   && t('micPermissionError', lang)}
               {errorKind === 'audio-capture' && t('micNotFoundError', lang)}
-              {errorKind === 'network' && t('networkError', lang)}
-              {errorKind === 'unsupported' && t('unsupportedError', lang)}
-              {!['not-allowed', 'audio-capture', 'network', 'unsupported'].includes(errorKind) && t('noSpeechError', lang)}
-            </h2>
-
+              {errorKind === 'network'       && t('networkError', lang)}
+              {errorKind === 'unsupported'   && t('unsupportedError', lang)}
+              {!['not-allowed','audio-capture','network','unsupported'].includes(errorKind) && t('noSpeechError', lang)}
+            </p>
             <div className="error-actions">
-              <BigButton
-                onClick={() => dispatch({ type: 'GO_BUTTON_MODE' })}
-                label={t('useButtonMode', lang)}
-                color="orange"
-                icon="🔘"
-              />
-              <BigButton
-                onClick={() => dispatch({ type: 'GO_DEMO' })}
-                label={t('useDemoMode', lang)}
-                color="blue"
-                icon="▶️"
-              />
+              <BigButton onClick={() => dispatch({ type: 'GO_BUTTON_MODE' })} label={t('useButtonMode', lang)} color="orange" />
+              <BigButton onClick={() => dispatch({ type: 'GO_DEMO' })}        label={t('useDemoMode', lang)}   color="blue" />
             </div>
           </div>
         )}
@@ -1050,22 +1025,13 @@ export default function App() {
         {/* RETRY SCREEN */}
         {screen === STATES.RETRY && (
           <div className="screen screen-retry">
-            <h2>
+            <MicStatus isListening={false} />
+            <p className="error-title">
               {errorKind === 'no-speech' ? t('noSpeechError', lang) : t('lowConfidenceError', lang)}
-            </h2>
+            </p>
             <div className="retry-actions">
-              <BigButton
-                onClick={handleStartListening}
-                label={t('tryAgain', lang)}
-                color="green"
-                icon="🎤"
-              />
-              <BigButton
-                onClick={() => dispatch({ type: 'GO_BUTTON_MODE' })}
-                label={t('useButtonMode', lang)}
-                color="orange"
-                icon="🔘"
-              />
+              <BigButton onClick={handleStartListening}                          label={t('tryAgain', lang)}      color="green" height={68} />
+              <BigButton onClick={() => dispatch({ type: 'GO_BUTTON_MODE' })}   label={t('useButtonMode', lang)} color="orange" />
             </div>
           </div>
         )}
@@ -1195,7 +1161,8 @@ export default function App() {
           onClick={handleRepeat}
           aria-label={t('repeatButton', lang)}
         >
-          🔊 {t('repeatButton', lang)}
+          <SpeakerIcon size={18} strokeWidth={2} aria-hidden="true" />
+          {t('repeatButton', lang)}
         </button>
         <button
           className="footer-btn"
@@ -1207,7 +1174,11 @@ export default function App() {
           }}
           aria-label={t('restartButton', lang)}
         >
-          ↩️ {t('restartButton', lang)}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"/>
+            <path d="M3.51 15a9 9 0 1 0 .49-4.95"/>
+          </svg>
+          {t('restartButton', lang)}
         </button>
       </footer>
     </div>

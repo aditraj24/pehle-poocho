@@ -1,25 +1,26 @@
 import React from 'react';
+import { MicIcon } from './Icons.jsx';
 
 /**
- * MicStatus - Shows microphone status indicator with pulsing animation.
- * Respects prefers-reduced-motion.
+ * MicStatus — microphone indicator for error / idle states.
+ * The active listening visual is handled by the listening-circles
+ * in App.jsx; this component is used for error and retry screens.
  */
 export default function MicStatus({ isListening = false, hasError = false }) {
-  if (hasError) {
-    return (
-      <div className="mic-status mic-error" aria-hidden="true">
-        <span className="mic-icon">🎤❌</span>
-      </div>
-    );
-  }
+  const bgColor = hasError ? 'var(--red-bg)' : isListening ? 'var(--green-soft)' : 'var(--divider)';
+  const iconColor = hasError ? 'var(--red)' : isListening ? 'var(--green)' : 'var(--muted)';
 
   return (
-    <div
-      className={`mic-status ${isListening ? 'mic-listening' : 'mic-idle'}`}
-      aria-hidden="true"
-    >
-      <span className="mic-icon">{isListening ? '🎤' : '🎤'}</span>
-      {isListening && <span className="mic-pulse" />}
+    <div className="mic-status" aria-hidden="true">
+      {isListening && !hasError && <span className="mic-pulse" />}
+      <div className="mic-bg-circle" style={{ background: bgColor }}>
+        <MicIcon
+          size={40}
+          strokeWidth={2}
+          className="mic-svg"
+          style={{ color: iconColor }}
+        />
+      </div>
     </div>
   );
 }

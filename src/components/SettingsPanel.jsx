@@ -8,8 +8,7 @@ import {
 } from '../familyAlert.js';
 
 /**
- * SettingsPanel - Family contact, language, and bigger text settings.
- * Only name and phone saved to localStorage.
+ * SettingsPanel — family contact, language, and bigger text settings.
  */
 export default function SettingsPanel({
   lang = 'hi',
@@ -44,8 +43,9 @@ export default function SettingsPanel({
 
   return (
     <div className="settings-panel" lang={lang === 'hi' ? 'hi' : 'en'}>
-      <h2 className="settings-title">⚙️ {t('settingsTitle', lang)}</h2>
+      <h2 className="settings-title">{t('settingsTitle', lang)}</h2>
 
+      {/* Family contact */}
       <div className="settings-section">
         <label className="settings-label" htmlFor="family-name">
           {t('familyNameLabel', lang)}
@@ -57,6 +57,7 @@ export default function SettingsPanel({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={t('familyNamePlaceholder', lang)}
+          autoComplete="off"
         />
       </div>
 
@@ -72,6 +73,7 @@ export default function SettingsPanel({
           onChange={(e) => { setPhone(e.target.value); setPhoneError(''); }}
           placeholder="9876543210"
           inputMode="tel"
+          autoComplete="tel"
         />
         <p className="settings-hint">{t('phoneHint', lang)}</p>
         {phoneError && <p className="settings-error" role="alert">{phoneError}</p>}
@@ -81,36 +83,40 @@ export default function SettingsPanel({
         onClick={handleSave}
         label={saved ? t('savedMessage', lang) : t('saveButton', lang)}
         color={saved ? 'green' : 'blue'}
-        icon={saved ? '✅' : '💾'}
+        height={60}
       />
 
       <div className="settings-divider" />
 
+      {/* Language */}
       <div className="settings-section">
-        <label className="settings-label">{t('languageLabel', lang)}</label>
+        <p className="settings-label">{t('languageLabel', lang)}</p>
         <div className="settings-toggle-row">
           <button
-            className={`settings-lang-btn ${lang === 'hi' ? 'active' : ''}`}
+            className={`settings-lang-btn${lang === 'hi' ? ' active' : ''}`}
             onClick={() => onLangChange('hi')}
             aria-pressed={lang === 'hi'}
+            lang="hi"
           >
-            हिंदी
+            हिन्दी
           </button>
           <button
-            className={`settings-lang-btn ${lang === 'en' ? 'active' : ''}`}
+            className={`settings-lang-btn${lang === 'en' ? ' active' : ''}`}
             onClick={() => onLangChange('en')}
             aria-pressed={lang === 'en'}
+            lang="en"
           >
             English
           </button>
         </div>
       </div>
 
+      {/* Bigger text */}
       <div className="settings-section">
-        <label className="settings-label">{t('biggerTextLabel', lang)}</label>
+        <p className="settings-label">{t('biggerTextLabel', lang)}</p>
         <div className="settings-toggle-row">
           <button
-            className={`settings-lang-btn ${biggerText ? 'active' : ''}`}
+            className={`settings-lang-btn${biggerText ? ' active' : ''}`}
             onClick={() => onBiggerTextChange(!biggerText)}
             aria-pressed={biggerText}
           >
@@ -124,7 +130,8 @@ export default function SettingsPanel({
           onClick={onBack}
           label={t('backButton', lang)}
           color="gray"
-          icon="↩️"
+          variant="ghost"
+          height={52}
         />
       </div>
     </div>

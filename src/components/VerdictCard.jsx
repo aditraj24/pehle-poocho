@@ -1,10 +1,12 @@
 import React from 'react';
 import { t } from '../i18n.js';
 import BigButton from './BigButton.jsx';
+import { ShieldCrossIcon, HelpIcon, CheckIcon, SpeakerIcon } from './Icons.jsx';
 
 /**
- * VerdictCard - Shows the scam verdict with appropriate color, icon, and text.
- * Never relies on color alone: always includes icon + text label.
+ * VerdictCard — shows fraud / unsure / none verdict.
+ * Uses SVG icons, badge, reasons card, and action buttons.
+ * Never relies on color alone: icon + text label on every verdict.
  */
 export default function VerdictCard({
   verdict,
@@ -18,86 +20,118 @@ export default function VerdictCard({
 }) {
   const configs = {
     fraud: {
-      className: 'verdict-fraud',
-      icon: '🚨',
-      labelKey: 'verdictFraudLabel',
+      circleClass: 'verdict-circle-red',
+      badgeClass:  'verdict-badge-red',
+      Icon: ShieldCrossIcon,
+      iconSize: 60,
+      badgeText: 'FRAUD',
+      headline: lang === 'hi' ? 'Yeh fraud hai.' : 'This is fraud.',
+      subhead:  lang === 'hi' ? 'Paisa mat bhejiye.\nCall kaat dijiye.' : 'Do not send money.\nHang up the call.',
       messageKey: 'verdictFraud',
     },
     unsure: {
-      className: 'verdict-unsure',
-      icon: '⚠️',
-      labelKey: 'verdictUnsureLabel',
+      circleClass: 'verdict-circle-orange',
+      badgeClass:  'verdict-badge-orange',
+      Icon: HelpIcon,
+      iconSize: 52,
+      badgeText: 'PAKKA NAHI',
+      headline: lang === 'hi' ? 'Pakka nahi hai.' : 'Not sure.',
+      subhead:  lang === 'hi' ? 'Abhi paisa mat bhejiye.' : 'Do not send money yet.',
       messageKey: 'verdictUnsure',
     },
     none: {
-      className: 'verdict-none',
-      icon: 'ℹ️',
-      labelKey: 'verdictNoneLabel',
+      circleClass: 'verdict-circle-blue',
+      badgeClass:  'verdict-badge-blue',
+      Icon: CheckIcon,
+      iconSize: 52,
+      badgeText: 'SAF',
+      headline: lang === 'hi' ? 'Fraud ke nishaan nahi.' : 'No fraud signs.',
+      subhead:  lang === 'hi' ? 'Phir bhi OTP ya paisa mat dijiye.' : 'Still never share OTP or money.',
       messageKey: 'verdictNone',
     },
   };
 
-  const config = configs[verdict] || configs.none;
+  const c = configs[verdict] || configs.none;
+  const { Icon } = c;
 
   return (
     <div
-      className={`verdict-card ${config.className}`}
+      className="verdict-card"
       role="alert"
       aria-live="assertive"
       lang={lang === 'hi' ? 'hi' : 'en'}
     >
-      <div className="verdict-icon" aria-hidden="true">{config.icon}</div>
-      <h2 className="verdict-label">{t(config.labelKey, lang)}</h2>
-      <p className="verdict-message">{t(config.messageKey, lang)}</p>
+      {/* Icon circle + badge */}
+      <div className="verdict-header">
+        <div className={`verdict-circle ${c.circleClass}`} aria-hidden="true">
+          <Icon size={c.iconSize} strokeWidth={2} />
+        </div>
+        <span className={`verdict-badge ${c.badgeClass}`}>{c.badgeText}</span>
+        <h2 className="verdict-headline">{c.headline}</h2>
+        {c.subhead && (
+          <p className="verdict-subhead">
+            {c.subhead.split('\n').map((line, i) => (
+              <span key={i}>{line}{i === 0 && <br />}</span>
+            ))}
+          </p>
+        )}
+      </div>
 
-      {verdict === 'fraud' && (
-        <p className="verdict-rule-of-thumb">{t('ruleOfThumb', lang)}</p>
-      )}
-
+      {/* Reasons / Kyon card */}
       {reasons.length > 0 && (
-        <div className="verdict-reasons-box" aria-label={t('reasonsHeading', lang)}>
-          <p className="verdict-reasons-heading">{t('reasonsHeading', lang)}</p>
+        <div className="verdict-kyon-card">
+          <p className="verdict-kyon-title">{t('reasonsHeading', lang)}</p>
           <ul className="verdict-reasons">
-            {reasons.map((reason) => (
-              <li key={reason.group} className="verdict-reason-item">
-                {reason[lang] || reason.hi}
+            {reasons.map((r) => (
+              <li key={r.group} className="verdict-reason-item">
+                {r[lang] || r.hi}
               </li>
             ))}
           </ul>
         </div>
       )}
 
+      {/* Rule of thumb for fraud */}
+      {verdict === 'fraud' && (
+        <p className="verdict-rule-of-thumb">{t('ruleOfThumb', lang)}</p>
+      )}
+
+      {/* Action buttons */}
       <div className="verdict-actions">
         {reasons.length > 0 && onExplain && (
           <BigButton
             onClick={onExplain}
             label={t('whyButton', lang)}
-            color="white"
-            icon="🤔"
+            color="gray"
+            variant="ghost"
+            height={52}
           />
         )}
         {onRepeat && (
           <BigButton
             onClick={onRepeat}
             label={t('repeatButton', lang)}
-            color="white"
-            icon="🔊"
+            color="gray"
+            variant="ghost"
+            icon={<SpeakerIcon size={20} />}
+            height={52}
           />
         )}
         {verdict !== 'none' && onFamily && (
           <BigButton
             onClick={onFamily}
             label={t('familyAsk', lang)}
-            color="blue"
-            icon="👨‍👩‍👧"
+            color="green"
+            height={68}
           />
         )}
         {onReport && (
           <BigButton
             onClick={onReport}
             label={t('reportTitle', lang)}
-            color="orange"
-            icon="📋"
+            color="blue"
+            variant="outline"
+            height={64}
           />
         )}
         {onRestart && (
@@ -105,7 +139,7 @@ export default function VerdictCard({
             onClick={onRestart}
             label={t('restartButton', lang)}
             color="gray"
-            icon="↩️"
+            height={52}
           />
         )}
       </div>
